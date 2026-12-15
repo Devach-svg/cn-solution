@@ -178,21 +178,33 @@ input,select{font-size:16px}
 </section>
 
 <section id="works" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<style>
+#wkTrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none}
+#wkTrack::-webkit-scrollbar{display:none}
+.wk{flex:0 0 clamp(270px,calc((100% - 40px)/3),380px);scroll-snap-align:start;min-width:0}
+.wkBtn{width:48px;height:48px;border-radius:50%;border:1.5px solid #C3CCD8;background:#FFFFFF;color:#102A4C;font-size:22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.wkBtn:hover{border-color:#0B4DA2;color:#0B4DA2}.wkBtn:disabled{opacity:.35;cursor:default}
+</style>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
 <div style="color: #0B4DA2; font-weight: 700; font-size: 16px">시공 실적</div>
 <h2 style="margin: 10px 0 0; font-size: 36px; font-weight: 900; color: #102A4C">최근 작업 사례</h2>
-<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden">
-<div style="width: 100%; aspect-ratio: 4 / 3; background: #E6EEF9; color: #4A5568; display: flex; align-items: center; justify-content: center; font-size: 15px">현장 사진 준비 중</div>
-<div style="padding: 20px"><div style="font-size: 14px; color: #0B4DA2; font-weight: 700">냉난방기</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 냉난방기 세척</div></div>
 </div>
-<div style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden">
+<div style="display: flex; gap: 10px"><button type="button" class="wkBtn" id="wkPrev" aria-label="이전 사례">‹</button><button type="button" class="wkBtn" id="wkNext" aria-label="다음 사례">›</button></div>
+</div>
+<div id="wkTrack" tabindex="0" aria-label="최근 작업 사례 목록" style="margin-top: 32px">
+<article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
+<img src="images/work-aircon-1.jpg" alt="천장형 냉난방기 패널을 열고 내부를 세척하는 작업자" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 22%; display: block">
+<div style="padding: 20px"><div style="font-size: 14px; color: #0B4DA2; font-weight: 700">냉난방기</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 냉난방기 세척</div></div>
+</article>
+<article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
 <div style="width: 100%; aspect-ratio: 4 / 3; background: #E6EEF9; color: #4A5568; display: flex; align-items: center; justify-content: center; font-size: 15px">현장 사진 준비 중</div>
 <div style="padding: 20px"><div style="font-size: 14px; color: #0B4DA2; font-weight: 700">공기순환기</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 공기순환기 필터 교체</div></div>
-</div>
-<div style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden">
+</article>
+<article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
 <div style="width: 100%; aspect-ratio: 4 / 3; background: #FFF1E6; color: #4A5568; display: flex; align-items: center; justify-content: center; font-size: 15px">현장 사진 준비 중</div>
 <div style="padding: 20px"><div style="font-size: 14px; color: #A84A00; font-weight: 700">AI 드론 외벽청소</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 외벽 드론 청소</div></div>
-</div>
+</article>
 </div>
 </section>
 
@@ -292,6 +304,17 @@ f.addEventListener('submit',async e=>{
     show(false,'<strong style="color:#7C2D12">요청을 보내지 못했습니다.</strong><br>잠시 후 다시 시도하시거나 <strong>010-2018-5956</strong>으로 전화·문자 주세요. <a href="sms:01020185956?body='+encodeURIComponent(sms)+'" style="font-weight:700">문자로 보내기</a>');
   }finally{f.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=false);}
 });
+}
+</script>
+<script>
+{
+const t=document.getElementById('wkTrack'),p=document.getElementById('wkPrev'),n=document.getElementById('wkNext');
+const step=()=>{const c=t.querySelector('.wk');return c?c.getBoundingClientRect().width+20:300;};
+const upd=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;};
+p.addEventListener('click',()=>t.scrollBy({left:-step()}));
+n.addEventListener('click',()=>t.scrollBy({left:step()}));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.click();}if(e.key==='ArrowLeft'){e.preventDefault();p.click();}});
+t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 </script>
 </body>
