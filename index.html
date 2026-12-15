@@ -342,6 +342,16 @@ document.querySelectorAll('.ph').forEach(ph=>{
   tr.addEventListener('scroll',u,{passive:true});
   if(total<2){pv.hidden=nx.hidden=ct.hidden=true;}
   u();
+  if(tr.querySelectorAll('img').length>1){
+    let hold=false,vis=false;
+    const stop=()=>hold=true,start=()=>hold=false;
+    ph.addEventListener('mouseenter',stop);ph.addEventListener('mouseleave',start);
+    ph.addEventListener('focusin',stop);ph.addEventListener('focusout',start);
+    let tt;tr.addEventListener('touchstart',()=>{hold=true;clearTimeout(tt);},{passive:true});
+    tr.addEventListener('touchend',()=>{clearTimeout(tt);tt=setTimeout(start,6000);},{passive:true});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.4}).observe(ph);
+    setInterval(()=>{if(hold||!vis||document.hidden)return;const i=idx();go(i>=total-1?0:i+1);},3500);
+  }
 });
 }
 </script>
