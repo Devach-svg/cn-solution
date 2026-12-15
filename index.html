@@ -17,6 +17,12 @@ a{color:#0B4DA2}a:hover{color:#083A7A}
 .btn:hover{filter:brightness(1.08)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
 input,select{font-size:16px}
+.hero{position:relative;overflow:hidden;background:#0B1E3A}
+.hero-track{position:absolute;top:0;bottom:0;left:0;display:flex;width:max-content;animation:slide 70s linear infinite}
+.hero-track img{height:100%;width:clamp(260px,32vw,460px);object-fit:cover;display:block;filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,25,50,.88) 0%,rgba(9,25,50,.72) 55%,rgba(9,25,50,.45) 100%)}
+.hero>.wrap{position:relative;z-index:1}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){h1{font-size:34px!important}h2{font-size:28px!important}nav{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -40,19 +46,20 @@ input,select{font-size:16px}
 </div>
 </header>
 
-<section id="top" style="background: #F2F6FB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<section id="top" class="hero">
+<div class="hero-track" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1785682118449-21da8825754d?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1482449609509-eae2a7ea42b7?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1785682118449-21da8825754d?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1482449609509-eae2a7ea42b7?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"><img src="https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=640&h=520&q=70" alt="" loading="eager"></div>
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 520px">
-<div style="display: inline-block; background: #FFFFFF; border: 1px solid #C9D6E8; color: #0B4DA2; font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px">학교 · 교육기관 · 관공서 전문</div>
-<h1 style="margin: 20px 0 0; font-size: 46px; line-height: 1.3; font-weight: 900; color: #102A4C; letter-spacing: -0.5px">우리 기관 시설관리,<br>한 번의 의뢰로<br>끝까지 책임집니다</h1>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.7; color: #3A4658">공기순환기 · 냉난방기 · 청소 종합유지관리부터<br>AI 드론 외벽청소까지, 작업 완료 후 결제로 안심하고 맡기세요.</p>
+<div style="display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4); color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px">학교 · 교육기관 · 관공서 전문</div>
+<h1 style="margin: 20px 0 0; font-size: 46px; line-height: 1.3; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0,0,0,.25)">우리 기관 시설관리,<br>한 번의 의뢰로<br>끝까지 책임집니다</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.7; color: #DCE6F5">공기순환기 · 냉난방기 · 청소 종합유지관리부터<br>AI 드론 외벽청소까지, 작업 완료 후 결제로 안심하고 맡기세요.</p>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn" href="#request" style="background: #0B4DA2; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 10px">온라인 견적 의뢰</a>
-<a href="tel:01020185956" style="background: #FFFFFF; color: #102A4C; border: 1.5px solid #102A4C; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 10px">전화 상담 010-2018-5956</a>
+<a href="tel:01020185956" style="background: rgba(255,255,255,.08); color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 10px">전화 상담 010-2018-5956</a>
 </div>
 </div>
 
-<form id="request" aria-label="빠른 견적 의뢰" style="flex: 1 1 400px; background: #FFFFFF; border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px rgba(16,42,76,0.10); display: flex; flex-direction: column; gap: 16px">
+<form id="request" aria-label="빠른 견적 의뢰" style="flex: 1 1 400px; background: #FFFFFF; border-radius: 16px; padding: 32px; box-shadow: 0 16px 40px rgba(0,0,0,0.30); display: flex; flex-direction: column; gap: 16px">
 <div style="font-size: 22px; font-weight: 900; color: #102A4C">빠른 견적 의뢰</div>
 <div style="font-size: 15px; color: #4A5568; margin-top: -8px">담당자 확인 후 영업일 기준 [N일] 내 연락드립니다.</div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #1A2433">기관명
