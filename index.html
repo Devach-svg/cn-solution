@@ -180,29 +180,48 @@ input,select{font-size:16px}
 <section id="works" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
 <style>
 #wkTrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none}
-#wkTrack::-webkit-scrollbar{display:none}
+#wkTrack::-webkit-scrollbar,.phT::-webkit-scrollbar{display:none}
 .wk{flex:0 0 clamp(270px,calc((100% - 40px)/3),380px);scroll-snap-align:start;min-width:0}
 .wkBtn{width:48px;height:48px;border-radius:50%;border:1.5px solid #C3CCD8;background:#FFFFFF;color:#102A4C;font-size:22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .wkBtn:hover{border-color:#0B4DA2;color:#0B4DA2}.wkBtn:disabled{opacity:.35;cursor:default}
+.ph{position:relative;aspect-ratio:4/3}
+.phT{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.phs{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;color:#4A5568;font-size:15px}
+.phB{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(16,42,76,.6);color:#FFFFFF;font-size:24px;line-height:1;cursor:pointer}
+.phB:hover{background:rgba(16,42,76,.85)}.phB:disabled{opacity:0;pointer-events:none}
+.phP{left:10px}.phN{right:10px}
+.phC{position:absolute;right:10px;bottom:10px;background:rgba(16,42,76,.7);color:#FFFFFF;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 </style>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
 <div>
 <div style="color: #0B4DA2; font-weight: 700; font-size: 16px">시공 실적</div>
 <h2 style="margin: 10px 0 0; font-size: 36px; font-weight: 900; color: #102A4C">최근 작업 사례</h2>
 </div>
-<div style="display: flex; gap: 10px"><button type="button" class="wkBtn" id="wkPrev" aria-label="이전 사례">‹</button><button type="button" class="wkBtn" id="wkNext" aria-label="다음 사례">›</button></div>
+<div id="wkNav" style="display: flex; gap: 10px"><button type="button" class="wkBtn" id="wkPrev" aria-label="이전 사례">‹</button><button type="button" class="wkBtn" id="wkNext" aria-label="다음 사례">›</button></div>
 </div>
-<div id="wkTrack" tabindex="0" aria-label="최근 작업 사례 목록" style="margin-top: 32px">
+<div id="wkTrack" aria-label="최근 작업 사례 목록" style="margin-top: 32px">
 <article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
-<img src="images/work-aircon-1.jpg" alt="천장형 냉난방기 패널을 열고 내부를 세척하는 작업자" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 22%; display: block">
+<div class="ph" data-name="냉난방기 세척">
+<div class="phT"><img class="phs" src="images/work-aircon-1.jpg" alt="천장형 냉난방기 패널을 열고 내부를 세척하는 작업자" loading="lazy" style="object-fit: cover; object-position: center 22%"><div class="phs" style="background: #E6EEF9"><span>작업 후 사진 준비 중</span></div></div>
+<button type="button" class="phB phP" aria-label="냉난방기 세척 이전 사진">‹</button><button type="button" class="phB phN" aria-label="냉난방기 세척 다음 사진">›</button>
+<div class="phC" aria-live="polite">1 / 2</div>
+</div>
 <div style="padding: 20px"><div style="font-size: 14px; color: #0B4DA2; font-weight: 700">냉난방기</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 냉난방기 세척</div></div>
 </article>
 <article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
-<div style="width: 100%; aspect-ratio: 4 / 3; background: #E6EEF9; color: #4A5568; display: flex; align-items: center; justify-content: center; font-size: 15px">현장 사진 준비 중</div>
+<div class="ph" data-name="공기순환기 필터 교체">
+<div class="phT"><div class="phs" style="background: #E6EEF9"><span>작업 전 사진 준비 중</span></div><div class="phs" style="background: #E6EEF9"><span>작업 후 사진 준비 중</span></div></div>
+<button type="button" class="phB phP" aria-label="공기순환기 필터 교체 이전 사진">‹</button><button type="button" class="phB phN" aria-label="공기순환기 필터 교체 다음 사진">›</button>
+<div class="phC" aria-live="polite">1 / 2</div>
+</div>
 <div style="padding: 20px"><div style="font-size: 14px; color: #0B4DA2; font-weight: 700">공기순환기</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 공기순환기 필터 교체</div></div>
 </article>
 <article class="wk" style="border: 1px solid #E3E8EF; border-radius: 14px; overflow: hidden; background: #FFFFFF">
-<div style="width: 100%; aspect-ratio: 4 / 3; background: #FFF1E6; color: #4A5568; display: flex; align-items: center; justify-content: center; font-size: 15px">현장 사진 준비 중</div>
+<div class="ph" data-name="외벽 드론 청소">
+<div class="phT"><div class="phs" style="background: #FFF1E6"><span>작업 전 사진 준비 중</span></div><div class="phs" style="background: #FFF1E6"><span>작업 후 사진 준비 중</span></div></div>
+<button type="button" class="phB phP" aria-label="외벽 드론 청소 이전 사진">‹</button><button type="button" class="phB phN" aria-label="외벽 드론 청소 다음 사진">›</button>
+<div class="phC" aria-live="polite">1 / 2</div>
+</div>
 <div style="padding: 20px"><div style="font-size: 14px; color: #A84A00; font-weight: 700">AI 드론 외벽청소</div><div style="margin-top: 6px; font-size: 18px; font-weight: 700">[기관명] 외벽 드론 청소</div></div>
 </article>
 </div>
@@ -308,13 +327,22 @@ f.addEventListener('submit',async e=>{
 </script>
 <script>
 {
-const t=document.getElementById('wkTrack'),p=document.getElementById('wkPrev'),n=document.getElementById('wkNext');
+const t=document.getElementById('wkTrack'),p=document.getElementById('wkPrev'),n=document.getElementById('wkNext'),nav=document.getElementById('wkNav');
 const step=()=>{const c=t.querySelector('.wk');return c?c.getBoundingClientRect().width+20:300;};
-const upd=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;};
+const upd=()=>{const over=t.scrollWidth>t.clientWidth+4;nav.style.visibility=over?'visible':'hidden';p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;};
 p.addEventListener('click',()=>t.scrollBy({left:-step()}));
 n.addEventListener('click',()=>t.scrollBy({left:step()}));
-t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.click();}if(e.key==='ArrowLeft'){e.preventDefault();p.click();}});
 t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.querySelectorAll('.ph').forEach(ph=>{
+  const tr=ph.querySelector('.phT'),pv=ph.querySelector('.phP'),nx=ph.querySelector('.phN'),ct=ph.querySelector('.phC'),total=tr.children.length;
+  const idx=()=>Math.round(tr.scrollLeft/Math.max(tr.clientWidth,1));
+  const go=i=>tr.scrollTo({left:Math.max(0,Math.min(total-1,i))*tr.clientWidth});
+  const u=()=>{const i=idx();ct.textContent=(i+1)+' / '+total;pv.disabled=i<=0;nx.disabled=i>=total-1;};
+  pv.addEventListener('click',()=>go(idx()-1));nx.addEventListener('click',()=>go(idx()+1));
+  tr.addEventListener('scroll',u,{passive:true});
+  if(total<2){pv.hidden=nx.hidden=ct.hidden=true;}
+  u();
+});
 }
 </script>
 </body>
