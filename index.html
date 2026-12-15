@@ -223,9 +223,9 @@ input,select{font-size:16px}
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div>
 <div style="font-size: 28px; font-weight: 900; color: #FFFFFF">견적은 무료입니다</div>
-<div style="margin-top: 8px; font-size: 18px; color: #DCE6F5">평일 [운영시간] · 대표전화 010-2018-5956 · 사무실 041-546-5956</div>
+<div style="margin-top: 8px; font-size: 18px; color: #DCE6F5">평일 [운영시간] · 대표전화 <a href="tel:01020185956" style="color: #FFFFFF; font-weight: 700">010-2018-5956</a> · 사무실 <a href="tel:0415465956" style="color: #FFFFFF; font-weight: 700">041-546-5956</a></div>
 </div>
-<a class="btn" href="#request" style="background: #FFFFFF; color: #102A4C; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 32px; border-radius: 10px">지금 견적 의뢰하기</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="tel:01020185956" style="background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 10px">전화 상담하기</a><a class="btn" href="#request" style="background: #FFFFFF; color: #102A4C; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 32px; border-radius: 10px">지금 견적 의뢰하기</a></div>
 </div>
 </section>
 
@@ -240,6 +240,29 @@ input,select{font-size:16px}
 </div>
 </footer>
 
+<a id="callFab" href="tel:01020185956" aria-label="전화 상담 010-2018-5956" style="position: fixed; right: 16px; bottom: 16px; z-index: 20; display: none; align-items: center; gap: 8px; background: #C2560C; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 20px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.25)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>전화 상담</a>
+<div id="callToast" role="dialog" aria-label="전화 상담 안내" hidden style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; background: #102A4C; color: #FFFFFF; border-radius: 12px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(0,0,0,.3); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: calc(100% - 32px)">
+<div style="font-size: 16px; line-height: 1.5">PC에서는 바로 전화를 걸 수 없어요.<br><strong id="callNum" style="font-size: 22px">010-2018-5956</strong> 으로 전화 주세요.</div>
+<div style="display: flex; gap: 8px"><button type="button" id="callCopy" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #FFFFFF; color: #102A4C; font-weight: 700; font-family: inherit; font-size: 15px; cursor: pointer">번호 복사</button><button type="button" id="callClose" aria-label="닫기" style="min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; cursor: pointer">닫기</button></div>
+</div>
+<script>
+{
+const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const fab=document.getElementById('callFab'),toast=document.getElementById('callToast'),num=document.getElementById('callNum');
+if(mobile)fab.style.display='inline-flex';
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="tel:"]');
+  if(!a||mobile)return;
+  e.preventDefault();
+  const d=a.getAttribute('href').slice(4);
+  num.textContent=d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'):d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+  toast.hidden=false;toast.style.display='flex';
+});
+document.getElementById('callClose').addEventListener('click',()=>{toast.hidden=true;toast.style.display='none';});
+document.getElementById('callCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(num.textContent);e.target.textContent='복사됨';setTimeout(()=>e.target.textContent='번호 복사',1500);}catch(_){}});
+toast.style.display='none';
+}
+</script>
 <script>
 {
 const f=document.getElementById('request'),done=document.getElementById('done'),btn=document.getElementById('sendBtn');
