@@ -73,12 +73,12 @@ input,select{font-size:16px}
 <option>공기순환기 유지관리</option><option>냉난방기 유지관리</option><option>청소</option><option>AI 드론 외벽청소</option><option>반도체 부품조립</option><option>기타 문의</option>
 </select>
 </label>
-<button class="btn" type="submit" style="height: 54px; border: 0; border-radius: 10px; background: #C2560C; color: #FFFFFF; font-size: 18px; font-weight: 700; font-family: inherit; cursor: pointer">견적 요청하기</button>
-<div id="done" hidden style="background: #F2F6FB; border-radius: 10px; padding: 16px; font-size: 15px; line-height: 1.6; color: #1A2433">
-<strong style="color: #102A4C">요청 내용을 문자로 보내주세요.</strong><br>
-아래 버튼을 누르면 입력하신 내용이 담긴 문자 창이 열립니다. 열리지 않으면 <strong>010-2018-5956</strong>으로 전화나 문자 주세요.
-<a id="sms" href="#" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #0B4DA2; color: #FFFFFF; font-weight: 700; text-decoration: none">문자로 견적 요청 보내기</a>
-</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #1A2433">요청 내용 <span style="font-weight: 400; color: #4A5568; font-size: 14px">(선택)</span>
+<textarea id="msg" rows="3" placeholder="예) 교실 20개 냉난방기 세척, 방학 중 작업 희망" style="border: 1px solid #C3CCD8; border-radius: 8px; padding: 12px 14px; font-size: 16px; font-family: inherit; resize: vertical"></textarea>
+</label>
+<input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px">
+<button id="sendBtn" class="btn" type="submit" style="height: 54px; border: 0; border-radius: 10px; background: #C2560C; color: #FFFFFF; font-size: 18px; font-weight: 700; font-family: inherit; cursor: pointer">견적 요청하기</button>
+<div id="done" hidden role="status" style="border-radius: 10px; padding: 16px; font-size: 15px; line-height: 1.6"></div>
 </form>
 </div>
 </section>
@@ -242,14 +242,25 @@ input,select{font-size:16px}
 
 <script>
 {
-const f=document.getElementById('request'),done=document.getElementById('done'),sms=document.getElementById('sms');
-f.addEventListener('submit',e=>{
+const f=document.getElementById('request'),done=document.getElementById('done'),btn=document.getElementById('sendBtn');
+const v=id=>document.getElementById(id).value.trim();
+const show=(ok,html)=>{done.hidden=false;done.style.background=ok?'#ECF7EF':'#FFF4E5';done.style.color='#1A2433';done.innerHTML=html;};
+f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const org=document.getElementById('org').value.trim(),tel=document.getElementById('tel').value.trim(),svc=document.getElementById('svc').value;
-  const body='[견적 요청] 기관명: '+org+' / 연락처: '+tel+' / 서비스: '+svc;
-  sms.href='sms:01020185956?body='+encodeURIComponent(body);
-  done.hidden=false;
-  sms.focus();
+  if(v('hp'))return;
+  const data={'기관명':v('org'),'담당자 연락처':v('tel'),'필요한 서비스':v('svc'),'요청 내용':v('msg')||'(없음)',
+    _subject:'[홈페이지 견적 요청] '+v('org')+' - '+v('svc'),_template:'table',_captcha:'false'};
+  btn.disabled=true;btn.textContent='보내는 중…';done.hidden=true;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/cnsolution2023@naver.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'fail');
+    show(true,'<strong style="color:#14532D">견적 요청이 접수되었습니다.</strong><br>담당자가 확인 후 연락드리겠습니다. 급하신 경우 <strong>010-2018-5956</strong>으로 전화 주세요.');
+    f.reset();
+  }catch(err){
+    const body='[견적 요청] 기관명: '+v('org')+' / 연락처: '+v('tel')+' / 서비스: '+v('svc');
+    show(false,'<strong style="color:#7C2D12">요청을 보내지 못했습니다.</strong><br>잠시 후 다시 시도하시거나 <strong>010-2018-5956</strong>으로 전화·문자 주세요. <a href="sms:01020185956?body='+encodeURIComponent(body)+'" style="font-weight:700">문자로 보내기</a>');
+  }finally{btn.disabled=false;btn.textContent='견적 요청하기';}
 });
 }
 </script>
